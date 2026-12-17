@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.36'
+}
+
+group = 'dev.sunrise'
+version = '1.0.0'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        server {
+            workingDirectory project.file('run')
+            args '--nogui'
+            args '--mixin.config', 'sunrise_duel.mixins.json'
+            mods {
+                sunrise_duel { source sourceSets.main }
+            }
+        }
+    }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs += ['-proc:none'] }
+jar {
+    manifest.attributes('MixinConfigs': 'sunrise_duel.mixins.json', 'Implementation-Version': project.version)
+    finalizedBy 'reobfJar'
+}
+tasks.register('duelTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.sunrise.duel.DuelTest'
+}
+check.dependsOn duelTest
+
+tasks.withType(JavaExec).configureEach {
+    if (name == 'runServer') standardInput = System.in
+}

@@ -1,0 +1,12 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.36'
+}
+base.archivesName = 'localtest'
+minecraft { mappings channel: 'official', version: '1.20.1' }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    compileOnly fileTree('../modsinfo') { include 'incombat*.jar', 'PlayerRevive*.jar', 'epic-fight*.jar', 'PartyHud*.jar', 'bettercombat*.jar' }
+}
+compileJava.options.compilerArgs += ['-proc:none']
+jar.finalizedBy 'reobfJar'

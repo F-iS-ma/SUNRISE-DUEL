@@ -1,0 +1,55 @@
+PROBE TestA TestB joined the game
+PROBE TestA TestC joined the game
+PROBE TestB TestC joined the game
+PROBE party=3 friendlyFire=true modes=EPICFIGHT,VANILLA,EPICFIGHT
+PROBE initial hp=20.0 bleeding=false inCombat=false,false,false
+PROBE TestA 기본 PvP 보호 중입니다.
+PROBE blocked=true
+PROBE afterBlocked hp=20.0 bleeding=false inCombat=false,false,false
+PROBE TestA 기본 PvP 보호 중입니다.
+PROBE TestA [결투] TestB 님에게 결투를 신청했습니다.
+PROBE TestB [결투] TestA 님의 신청 (30초) /duel accept TestA 또는 /duel deny TestA [수락] [거절]
+PROBE TestA [결투] 결투 시작! 기권은 /duel surrender
+PROBE TestB [결투] 결투 시작! 기권은 /duel surrender
+PROBE poisonThird=false regenThird=true
+PROBE blockedThird=true
+PROBE third hp=20.0 bleeding=false inCombat=false,false,false
+PROBE TestA 결투 중 · TestB
+PROBE party=3 friendlyFire=true modes=EPICFIGHT,VANILLA,EPICFIGHT
+PROBE epic TestC hit=false hp=20.0 stun=false motion=(0.0, 0.0, 0.0)
+PROBE epic TestB hit=true hp=17.0 stun=true motion=(0.15000015497207642, 0.0, 0.0)
+PROBE partyDefault hp=17.0 bleeding=false inCombat=false,true,false
+PROBE TestA 결투 중 · TestB
+PROBE party=3 friendlyFire=true modes=EPICFIGHT,VANILLA,EPICFIGHT
+PROBE epic TestC hit=false hp=20.0 stun=false motion=(0.0, 0.0, 0.0)
+PROBE epic TestB hit=true hp=14.0 stun=true motion=(0.15000015497207642, 0.0, 0.0)
+PROBE active hp=14.0 bleeding=false inCombat=false,true,false
+PROBE TestA 결투 중 · TestB
+PROBE stun+5 b=true c=false
+PROBE party=3 friendlyFire=true modes=VANILLA,VANILLA,EPICFIGHT
+PROBE betterBefore hp=14.0,20.0 immunity=8
+PROBE betterImmediate hp=13.818,20.0 immunity=8 velocity=(0.0, 0.0, 0.0)
+PROBE betterAfter hp=13.818 bleeding=false inCombat=false,true,false
+PROBE TestA 결투 중 · TestB
+PROBE betterAfter hp=13.818,20.0 immunity=3
+PROBE TestC TestB is bleeding out and may need your help
+PROBE TestA TestB is bleeding out and may need your help
+PROBE TestB TestB is bleeding out and may need your help
+PROBE lethal hp=10.0 bleeding=true inCombat=false,true,false
+PROBE TestA 결투 중 · TestB
+PROBE rescue hp=2.0 bleeding=false inCombat=false,true,false
+PROBE TestA 결투 중 · TestB
+PROBE TestC TestB is bleeding out and may need your help
+PROBE TestA TestB is bleeding out and may need your help
+PROBE TestB TestB is bleeding out and may need your help
+PROBE lethalAgain hp=10.0 bleeding=true inCombat=false,true,false
+PROBE TestA 결투 중 · TestB
+PROBE TestA TestB was slain by TestA
+PROBE TestB TestB was slain by TestA
+PROBE TestC TestB was slain by TestA
+PROBE TestA [결투] TestB 님 사망 · TestA 님 승리
+PROBE TestB [결투] TestB 님 사망 · TestA 님 승리
+PROBE final hp=0.0 bleeding=false inCombat=false,true,false
+PROBE TestA 기본 PvP 보호 중입니다.
+PROBE party=3 friendlyFire=true modes=VANILLA,VANILLA,EPICFIGHT
+PROBE END
